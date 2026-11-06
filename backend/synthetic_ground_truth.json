@@ -1,0 +1,389 @@
+{
+  "seed": 42,
+  "end_date": "2026-10-31",
+  "days": 180,
+  "tasks": 3000,
+  "password_for_all_synthetic_users": "synthetic123",
+  "overall_late_rate": 0.2597,
+  "people": [
+    {
+      "email": "director@synthetic-college.com",
+      "role": "DIRECTOR",
+      "department": null,
+      "reliability_type": null,
+      "personal_log_odds_late": 0.0,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "principal@synthetic-college.com",
+      "role": "PRINCIPAL",
+      "department": null,
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -1.983,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "hod.cs@synthetic-college.com",
+      "role": "HOD",
+      "department": "Computer Science",
+      "reliability_type": "unreliable",
+      "personal_log_odds_late": 0.827,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "hod.ma@synthetic-college.com",
+      "role": "HOD",
+      "department": "Mathematics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -1.787,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "hod.ph@synthetic-college.com",
+      "role": "HOD",
+      "department": "Physics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.398,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "hod.co@synthetic-college.com",
+      "role": "HOD",
+      "department": "Commerce",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.566,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "hod.en@synthetic-college.com",
+      "role": "HOD",
+      "department": "English",
+      "reliability_type": "average",
+      "personal_log_odds_late": -1.035,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.cs1@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Computer Science",
+      "reliability_type": "unreliable",
+      "personal_log_odds_late": 0.513,
+      "declining_recently": false,
+      "improving_recently": true
+    },
+    {
+      "email": "staff.cs2@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Computer Science",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -1.953,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.cs3@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Computer Science",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.38,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.cs4@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Computer Science",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -1.859,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.cs5@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Computer Science",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.576,
+      "declining_recently": true,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.cs6@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Computer Science",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -1.586,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.cs7@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Computer Science",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.352,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ma1@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Mathematics",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.003,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ma2@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Mathematics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.785,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ma3@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Mathematics",
+      "reliability_type": "unreliable",
+      "personal_log_odds_late": 0.714,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ma4@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Mathematics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.772,
+      "declining_recently": true,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ma5@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Mathematics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.092,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ma6@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Mathematics",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.033,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ma7@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Mathematics",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.573,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ph1@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Physics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.179,
+      "declining_recently": true,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ph2@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Physics",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.72,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ph3@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Physics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.103,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ph4@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Physics",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.877,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ph5@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Physics",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -1.941,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ph6@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Physics",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.799,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.ph7@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Physics",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.591,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.co1@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Commerce",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.613,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.co2@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Commerce",
+      "reliability_type": "unreliable",
+      "personal_log_odds_late": 0.429,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.co3@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Commerce",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.455,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.co4@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Commerce",
+      "reliability_type": "unreliable",
+      "personal_log_odds_late": 1.04,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.co5@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Commerce",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -1.64,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.co6@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Commerce",
+      "reliability_type": "average",
+      "personal_log_odds_late": -1.113,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.co7@synthetic-college.com",
+      "role": "STAFF",
+      "department": "Commerce",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.791,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.en1@synthetic-college.com",
+      "role": "STAFF",
+      "department": "English",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.525,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.en2@synthetic-college.com",
+      "role": "STAFF",
+      "department": "English",
+      "reliability_type": "average",
+      "personal_log_odds_late": -0.5,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.en3@synthetic-college.com",
+      "role": "STAFF",
+      "department": "English",
+      "reliability_type": "unreliable",
+      "personal_log_odds_late": 0.943,
+      "declining_recently": false,
+      "improving_recently": true
+    },
+    {
+      "email": "staff.en4@synthetic-college.com",
+      "role": "STAFF",
+      "department": "English",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.326,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.en5@synthetic-college.com",
+      "role": "STAFF",
+      "department": "English",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.164,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.en6@synthetic-college.com",
+      "role": "STAFF",
+      "department": "English",
+      "reliability_type": "reliable",
+      "personal_log_odds_late": -2.406,
+      "declining_recently": false,
+      "improving_recently": false
+    },
+    {
+      "email": "staff.en7@synthetic-college.com",
+      "role": "STAFF",
+      "department": "English",
+      "reliability_type": "average",
+      "personal_log_odds_late": -1.022,
+      "declining_recently": false,
+      "improving_recently": false
+    }
+  ],
+  "note": "This file is the answer key for the data: use it to check that anomaly detection finds the planted people."
+}
