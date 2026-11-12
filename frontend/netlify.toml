@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Single-page app: every address is served by index.html, so refreshing /tasks/123 does not give a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
