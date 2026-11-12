@@ -468,7 +468,8 @@ def reset_db():
         db.query(Task).filter(or_(Task.assigner_id.in_(ids), Task.assignee_id.in_(ids))).delete(synchronize_session=False)
         for table, col in [("productivity_metrics", "user_id"), ("ai_summaries", "user_id"),
                            ("calendar_sync", "user_id"), ("google_oauth_tokens", "user_id"),
-                           ("task_status_log", "changed_by"), ("task_attachments", "user_id")]:
+                           ("task_status_log", "changed_by"), ("task_attachments", "user_id"),
+                           ("task_updates", "author_id")]:
             db.execute(text(f"DELETE FROM {table} WHERE {col} IN :ids").bindparams(bindparam("ids", expanding=True)), {"ids": ids})
         db.query(User).filter(User.id.in_(ids)).update({"reports_to": None}, synchronize_session=False)
         db.query(User).filter(User.id.in_(ids)).delete(synchronize_session=False)

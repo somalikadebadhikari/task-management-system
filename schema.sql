@@ -83,6 +83,35 @@ CREATE TABLE task_status_log (
 CREATE INDEX idx_status_log_task ON task_status_log(task_id);
 
 -- ------------------------------------------------------------
+-- 4b. TASK_UPDATES / TASK_ATTACHMENTS
+-- Progress notes posted by the assignee, with optional proof
+-- files (stored in the database so they survive redeploys).
+-- ------------------------------------------------------------
+CREATE TABLE task_updates (
+    id               UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    task_id          UUID NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    author_id        UUID NOT NULL REFERENCES users(id),
+    note             TEXT NOT NULL DEFAULT '',
+    progress_percent SMALLINT CHECK (progress_percent BETWEEN 0 AND 100),
+    link             VARCHAR(500),
+    created_at       TIMESTAMP NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_task_updates_task ON task_updates(task_id);
+
+CREATE TABLE task_proof_files (
+    id           UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    update_id    UUID NOT NULL REFERENCES task_updates(id) ON DELETE CASCADE,
+    task_id      UUID NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    filename     VARCHAR(255) NOT NULL,
+    content_type VARCHAR(100) NOT NULL,
+    size_bytes   INTEGER NOT NULL,
+    data         BYTEA NOT NULL,
+    uploaded_at  TIMESTAMP NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_task_proof_files_update ON task_proof_files(update_id);
+CREATE INDEX idx_task_proof_files_task ON task_proof_files(task_id);
+
+-- ------------------------------------------------------------
 -- 5. TASK_REASSIGNMENT
 -- Tracks handoffs between staff (feeds anomaly detection --
 -- e.g. last-minute reassignment patterns).
