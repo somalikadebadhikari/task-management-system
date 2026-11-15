@@ -126,7 +126,7 @@ def create_task(
     Send the deadline in UTC, e.g. 2026-11-05T10:00:00."""
     assignee = db.query(User).filter(User.id == payload.assignee_id, User.is_active.is_(True)).first()
     if assignee is None:
-        raise HTTPException(status_code=404, detail="Assignee not found")
+        raise HTTPException(status_code=404, detail="That person could not be found.")
     if assignee.id not in subtree_ids(db, me.id):
         raise HTTPException(
             status_code=403,
@@ -137,7 +137,7 @@ def create_task(
     if deadline.tzinfo is not None:                       # normalise to naive UTC
         deadline = deadline.astimezone(timezone.utc).replace(tzinfo=None)
     if deadline <= utcnow():
-        raise HTTPException(status_code=400, detail="Deadline must be in the future (UTC).")
+        raise HTTPException(status_code=400, detail="The deadline must be in the future.")
 
     task = Task(
         title=payload.title, description=payload.description,
@@ -265,14 +265,13 @@ def change_status(
 
     allowed = TRANSITIONS.get(old, {})
     if new not in allowed:
-        options = ", ".join(allowed) or "none (task is finished)"
-        raise HTTPException(status_code=400, detail=f"Cannot move from {old} to {new}. Allowed next: {options}.")
+        raise HTTPException(status_code=400, detail="This task can't be moved to that stage right now. Refresh the page to see its latest status.")
 
     who = allowed[new]
     if who == "assignee" and me.id != task.assignee_id:
-        raise HTTPException(status_code=403, detail="Only the assignee can make this change.")
+        raise HTTPException(status_code=403, detail="Only the person this task is given to can do this.")
     if who == "reviewer" and not can_review(db, me, task):
-        raise HTTPException(status_code=403, detail="Only the assigner or someone above the assignee can make this change.")
+        raise HTTPException(status_code=403, detail="Only the person who assigned this task, or someone above them, can do this.")
 
     now = utcnow()
     task.status = new

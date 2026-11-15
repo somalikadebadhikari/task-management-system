@@ -80,7 +80,7 @@ export default function TaskDetail() {
     return (
       <div>
         <Link to="/tasks" className="text-sm font-medium text-brand hover:underline">Back to tasks</Link>
-        <div className="panel mt-4"><ErrorBox message={error === "Task not found" ? "This task does not exist, or it is not in your area." : error} /></div>
+        <div className="panel mt-4"><ErrorBox message={error === "We couldn't find what you were looking for." ? "This task does not exist, or you don't have access to it." : error} /></div>
       </div>
     );
   }

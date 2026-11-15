@@ -38,7 +38,7 @@ export default function Login() {
       await login(email.trim(), password);
       navigate(location.state?.from || "/", { replace: true });
     } catch (err) {
-      setError(err.response?.status === 401 ? "That email and password do not match. Check both and try again." : errorText(err));
+      setError(err.response?.status === 401 ? "Incorrect email or password." : errorText(err));
     } finally {
       setBusy(false);
     }
@@ -65,7 +65,7 @@ export default function Login() {
             <button type="submit" className="btn btn-primary w-full !py-2.5" disabled={busy || !email || !password}>
               {busy ? "Signing in..." : "Sign in"}
             </button>
-            {slow && <p className="text-sm text-muted" role="status">The server may be waking up. On a free hosting plan this can take up to a minute.</p>}
+            {slow && <p className="text-sm text-muted" role="status">This is taking a little longer than usual. Please wait.</p>}
           </form>
 
           {SHOW_DEMO && (

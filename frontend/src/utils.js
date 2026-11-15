@@ -61,11 +61,24 @@ export function dueInfo(task) {
 
 export const TONE_TEXT = { overdue: "text-danger font-medium", soon: "text-amber-ink font-medium", normal: "text-ink", done: "text-muted" };
 
-// Turn an API error into a sentence a person can act on.
+// Turn an API error into a plain sentence for the person using the site.
+// No server names, addresses or error codes: those go to the browser console for developers only.
+const GENERIC = {
+  network: "We couldn't connect. Please check your internet connection and try again.",
+  server: "Something went wrong on our side. Please try again in a moment.",
+  401: "Your session has ended. Please sign in again.",
+  403: "You don't have permission to do that.",
+  404: "We couldn't find what you were looking for.",
+  422: "Some details are missing or not valid. Please check and try again.",
+};
+
 export function errorText(err) {
-  if (!err?.response) return "Cannot reach the server. Check that the backend is running and that the address in the .env file is right.";
-  const detail = err.response.data?.detail;
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail)) return detail.map((d) => `${(d.loc || []).slice(1).join(" ") || "Input"}: ${d.msg}`).join("; ");
-  return `Something went wrong (error ${err.response.status}).`;
+  if (import.meta.env.DEV) console.error(err);
+  const res = err?.response;
+  if (!res) return GENERIC.network;
+  if (res.status >= 500) return GENERIC.server;
+  // Messages the backend writes for 400 / 409 / 413 are sentences meant for users, e.g. "photo.jpg is larger than 5 MB."
+  const detail = res.data?.detail;
+  if (typeof detail === "string" && [400, 409, 413].includes(res.status)) return detail;
+  return GENERIC[res.status] || GENERIC.server;
 }

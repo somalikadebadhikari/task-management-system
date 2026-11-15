@@ -19,11 +19,11 @@ VALID_ROLES = {"SUPERADMIN", "DIRECTOR", "PRINCIPAL", "HOD", "STAFF"}
 @router.post("/signup", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def signup(payload: SignupRequest, db: Session = Depends(get_db)):
     if payload.role not in VALID_ROLES:
-        raise HTTPException(status_code=400, detail=f"role must be one of {VALID_ROLES}")
+        raise HTTPException(status_code=400, detail="That role is not valid.")
 
     existing = db.query(User).filter(User.email == payload.email).first()
     if existing:
-        raise HTTPException(status_code=400, detail="Email already registered")
+        raise HTTPException(status_code=400, detail="An account with this email already exists.")
 
     user = User(
         name=payload.name,
