@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import scheduler
-from app.routers import alerts, auth, dashboard, tasks, updates, users
+from app.routers import intelligence, alerts, auth, dashboard, insights, tasks, updates, users
 
 
 @asynccontextmanager
@@ -33,15 +33,17 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Total-Count", "Content-Disposition"],
+    expose_headers=["X-Total-Count"],
 )
 
 app.include_router(auth.router)
 app.include_router(dashboard.router)
 app.include_router(tasks.router)
-app.include_router(updates.router)
 app.include_router(alerts.router)
 app.include_router(users.router)
+app.include_router(insights.router)
+app.include_router(intelligence.router)
+app.include_router(updates.router)
 
 
 @app.get("/")

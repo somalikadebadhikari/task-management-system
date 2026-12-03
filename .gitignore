@@ -5,3 +5,7 @@ __pycache__/
 .env
 node_modules/
 .vscode/
+
+*.bak
+*.bak2
+backend/ml_models/

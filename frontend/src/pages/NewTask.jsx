@@ -7,6 +7,7 @@ import { useNotifications } from "../notifications";
 import { useToast } from "../toast";
 import { useFetch } from "../useFetch";
 import { usePageTitle } from "../usePageTitle";
+import TaskAssist from "../components/TaskAssist";
 import { ROLE_LABEL, errorText } from "../utils";
 
 const CATEGORIES = ["TEACHING", "ADMIN", "GRADING", "RESEARCH", "COMPLIANCE", "OTHER"];
@@ -77,6 +78,7 @@ export default function NewTask() {
         back={{ to: "/tasks", label: "Back to tasks" }}
       />
 
+      <div className="mb-6"><TaskAssist form={form} setForm={setForm} team={team.data || []} /></div>
       <div className="panel p-5 sm:p-6">
         {team.loading ? <Loading /> : team.error ? <ErrorBox message={team.error} onRetry={team.reload} /> : team.data.length === 0 ? (
           <p className="text-sm text-muted">Nobody reports to you yet, so there is no one to assign tasks to.</p>
