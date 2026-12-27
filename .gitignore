@@ -9,3 +9,6 @@ node_modules/
 *.bak
 *.bak2
 backend/ml_models/
+
+# replay caches (rebuilt by experiments.py; binary pickles)
+backend/*/seeds/
