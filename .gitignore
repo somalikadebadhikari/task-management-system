@@ -12,3 +12,4 @@ backend/ml_models/
 
 # replay caches (rebuilt by experiments.py; binary pickles)
 backend/*/seeds/
+backend/replay_results/

@@ -15,6 +15,9 @@ Use a new REPLAY_OUT folder for each setting: finished seeds are cached in REPLA
   a random number of hours, so generated outcomes, lateness and risk scores are unchanged.
 - `experiments.py`: REPLAY_OUT; the mean of per-seed growth ratios is removed (undefined when a seed has no
   one-copy apex load), leaving ratios of means.
+  The load-dependent model (section E) is fitted separately at c = 0.5 and c = 1, with mu = c; `p_model.csv`
+  holds both fits. `--from-csv` rebuilds `summary.md` and `p_model.csv` from the saved `runs.csv`, `flows.csv`
+  and `history.csv` without rerunning the seeds, e.g. `REPLAY_OUT=results_spread python experiments.py --from-csv`.
 - `make_fig1.py`: REPLAY_OUT, REPLAY_C, shorter axis labels; output named fig1_c0.5 / fig1_c1.
 - `make_trace.py`: REPLAY_OUT. It still prints each task's generated 11:30 deadline; the escalation times are shifted.
 - `generate_data.py`: unchanged.

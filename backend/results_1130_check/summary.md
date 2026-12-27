@@ -34,7 +34,7 @@ History escalations of copy 0 per seed (c = 0): mean 315, range 263-358.
 | 8 | 0.42 [0.40, 0.43] | 0.02 [0.01, 0.02] | 0.25 [0.24, 0.27] | 0.38 [0.37, 0.39] | 0.19 [0.18, 0.20] |
 | 16 | 1.05 [1.02, 1.08] | 0.02 [0.01, 0.02] | 0.62 [0.60, 0.64] | 0.91 [0.89, 0.94] | 0.47 [0.46, 0.49] |
 
-Superlinearity: apex load at 16 copies is 3.31 [2.32, 4.30] times 16 x the one-copy load (mean of per-seed ratios; 1.0 would be proportional growth). As a ratio of means: 2.22 [1.85, 2.73] (bootstrap over seeds). Counting only the departments' share, leaving out the Principal's own escalations, which do not grow with size: 6.21 [4.66, 8.96] times (ratio of means, bootstrap over seeds).
+Superlinearity: apex load at 16 copies relative to 16 x the one-copy load (1.0 = proportional). As a ratio of means: 2.22 [1.85, 2.73] (bootstrap over seeds). Counting only the departments' share, leaving out the Principal's own escalations, which do not grow with size: 6.21 [4.66, 8.96] times (ratio of means, bootstrap over seeds).
 
 ## B. Capacity sweep: every recipient at capacity c, 16 copies
 
@@ -94,7 +94,21 @@ E5 forwards a random share of escalated tasks equal to the share E3 forwards (it
 
 ## E. Load-dependent acting probability: does equation (1) predict the curve?
 
-Acting probability q(rho) = exp(-theta * rho), rho = arrivals per day / capacity. Fitted on sizes 1-2 only: theta = 0.58. Sizes 4-16 are out-of-sample predictions. Inputs (escalations starting at each level, share still open after one interval) are measured from the task stream at each size with no one acting (c = 0). 'Constant p' keeps the one-copy acting probabilities, so the departments' part of apex load grows in proportion to size and the Principal's own part stays fixed.
+Acting probability q(rho) = exp(-theta * rho), rho = arrivals per day / (people x capacity), with each recipient's capacity mu = c. theta is fitted separately for each capacity, on sizes 1-2 only; sizes 4-16 are out-of-sample predictions. Inputs (escalations starting at each level, share still open after one interval) are measured from the task stream at each size with no one acting (c = 0), so they are the same at both capacities. 'Constant p' keeps the one-copy acting probabilities, so the departments' part of apex load grows in proportion to size and the Principal's own part stays fixed.
+
+### c = 0.5: theta = 0.74
+
+| Size | Replay apex load [95% CI] | Load-dependent p | Error | Constant p | Error |
+|---|---|---|---|---|---|
+| 1 (fit) | 0.06 [0.05, 0.07] | 0.05 | -7% | 0.06 | +0% |
+| 2 (fit) | 0.13 [0.12, 0.14] | 0.13 | +1% | 0.10 | -23% |
+| 4 | 0.30 [0.28, 0.31] | 0.32 | +7% | 0.18 | -40% |
+| 8 | 0.64 [0.62, 0.66] | 0.68 | +6% | 0.33 | -48% |
+| 16 | 1.41 [1.38, 1.44] | 1.36 | -3% | 0.65 | -54% |
+
+Largest error at sizes not used for fitting: 7%. One-copy error: -7% (two copies: +1%).
+
+### c = 1: theta = 0.58
 
 | Size | Replay apex load [95% CI] | Load-dependent p | Error | Constant p | Error |
 |---|---|---|---|---|---|
@@ -104,6 +118,6 @@ Acting probability q(rho) = exp(-theta * rho), rho = arrivals per day / capacity
 | 8 | 0.42 [0.40, 0.43] | 0.45 | +8% | 0.10 | -75% |
 | 16 | 1.05 [1.02, 1.08] | 1.10 | +5% | 0.19 | -82% |
 
-Measured inputs (mean across seeds, per day at one copy): escalations starting at HOD 1.002, at Principal 0.267, at Director 0.019; share still open after one interval: HOD 0.32, Principal 0.24.
+Largest error at sizes not used for fitting: 8%. One-copy error: +7% (two copies: -1%).
 
-One-copy error of the fitted model: +7% (two copies: -1%).
+Measured inputs (mean across seeds, per day at one copy): escalations starting at HOD 1.002, at Principal 0.267, at Director 0.019; share still open after one interval: HOD 0.32, Principal 0.24.

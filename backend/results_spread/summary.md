@@ -94,7 +94,21 @@ E5 forwards a random share of escalated tasks equal to the share E3 forwards (it
 
 ## E. Load-dependent acting probability: does equation (1) predict the curve?
 
-Acting probability q(rho) = exp(-theta * rho), rho = arrivals per day / capacity. Fitted on sizes 1-2 only: theta = 0.24. Sizes 4-16 are out-of-sample predictions. Inputs (escalations starting at each level, share still open after one interval) are measured from the task stream at each size with no one acting (c = 0). 'Constant p' keeps the one-copy acting probabilities, so the departments' part of apex load grows in proportion to size and the Principal's own part stays fixed.
+Acting probability q(rho) = exp(-theta * rho), rho = arrivals per day / (people x capacity), with each recipient's capacity mu = c. theta is fitted separately for each capacity, on sizes 1-2 only; sizes 4-16 are out-of-sample predictions. Inputs (escalations starting at each level, share still open after one interval) are measured from the task stream at each size with no one acting (c = 0), so they are the same at both capacities. 'Constant p' keeps the one-copy acting probabilities, so the departments' part of apex load grows in proportion to size and the Principal's own part stays fixed.
+
+### c = 0.5: theta = 0.58
+
+| Size | Replay apex load [95% CI] | Load-dependent p | Error | Constant p | Error |
+|---|---|---|---|---|---|
+| 1 (fit) | 0.05 [0.05, 0.06] | 0.05 | -13% | 0.05 | +0% |
+| 2 (fit) | 0.10 [0.09, 0.11] | 0.11 | +3% | 0.09 | -16% |
+| 4 | 0.25 [0.23, 0.26] | 0.27 | +11% | 0.16 | -37% |
+| 8 | 0.57 [0.55, 0.59] | 0.63 | +10% | 0.29 | -49% |
+| 16 | 1.29 [1.26, 1.32] | 1.30 | +1% | 0.56 | -56% |
+
+Largest error at sizes not used for fitting: 11%. One-copy error: -13% (two copies: +3%).
+
+### c = 1: theta = 0.24
 
 | Size | Replay apex load [95% CI] | Load-dependent p | Error | Constant p | Error |
 |---|---|---|---|---|---|
@@ -104,6 +118,6 @@ Acting probability q(rho) = exp(-theta * rho), rho = arrivals per day / capacity
 | 8 | 0.28 [0.26, 0.29] | 0.24 | -14% | 0.05 | -82% |
 | 16 | 0.80 [0.78, 0.83] | 0.73 | -10% | 0.08 | -90% |
 
-Measured inputs (mean across seeds, per day at one copy): escalations starting at HOD 1.002, at Principal 0.267, at Director 0.019; share still open after one interval: HOD 0.32, Principal 0.24.
+Largest error at sizes not used for fitting: 14%. One-copy error: +5% (two copies: +0%).
 
-One-copy error of the fitted model: +5% (two copies: +0%).
+Measured inputs (mean across seeds, per day at one copy): escalations starting at HOD 1.002, at Principal 0.267, at Director 0.019; share still open after one interval: HOD 0.32, Principal 0.24.
